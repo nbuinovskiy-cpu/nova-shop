@@ -121,13 +121,33 @@ footer {
   padding: 25px;
   font-size: 13px;
 }
+
+body{background:#101013;color:#f8f4ec}
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#48202b 0%,#181218 55%,#09090b 100%);padding:46px 15px 38px;border-bottom:1px solid #b89a60}
+.logo{color:#f2d59a;text-shadow:0 0 25px #c9a45a55}
+header p{color:#f6e6ca}
+.holiday{position:relative;z-index:1;font-size:13px;letter-spacing:2px;color:#e5c58a;margin-top:24px}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow span{position:absolute;top:-15px;color:#fff;opacity:.65;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(25px,320px)}}
+@media(prefers-reduced-motion:reduce){.snow span{animation:none;display:none}}
+nav button{background:#1d1b20;color:#f8f4ec;border:1px solid #4a3d32}
+nav button.active{background:#e5c58a;color:#151116}
+.notice{color:#c9bfb1}
+.product,.order{background:#1b191e;color:#f8f4ec;border:1px solid #40362f;border-radius:12px}
+.product svg{background:linear-gradient(145deg,#393238,#222026);border-radius:8px}
+.category{color:#c9bfb1}
+.price{color:#e5c58a}
+.product button,.order button{background:#682d3b;color:#fff;border:1px solid #a66a70}
+select,input{background:#29252b;color:#fff;border:1px solid #65534a;border-radius:6px}
+footer{border-top:1px solid #665136;color:#e5c58a}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">NOVA</div>
-  <p>СТИЛЬ НА КАЖДЫЙ ДЕНЬ</p>
+  <div class="snow" aria-hidden="true"></div><div class="logo">NOVA</div>
+  <p>СТИЛЬ НА КАЖДЫЙ ДЕНЬ</p><div class="holiday">✦ НОВОГОДНЯЯ КОЛЛЕКЦИЯ 2027 ✦</div>
 </header>
 
 <nav id="filters"></nav>
@@ -317,6 +337,9 @@ document.getElementById("orderForm")
   });
 
 showProducts("Все");
+const snow = document.querySelector(".snow");
+for(let i=0;i<22;i++){const flake=document.createElement("span");flake.textContent="•";flake.style.left=(i*37%100)+"%";flake.style.fontSize=(5+i%8)+"px";flake.style.animationDuration=(5+i%6)+"s";flake.style.animationDelay=(-i*.7)+"s";snow.appendChild(flake);}
+
 </script>
 
 </body>
