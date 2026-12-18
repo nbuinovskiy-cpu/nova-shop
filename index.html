@@ -151,13 +151,20 @@ header p{font-size:12px;letter-spacing:.23em}
 .product h3,.order h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:24px;line-height:1.15}
 .order h2{font-size:34px}
 button,select,input{font-family:'Manrope',Arial,sans-serif}
+
+.brand-strip{overflow:hidden;white-space:nowrap;margin:22px auto 0;max-width:900px}
+.brand-track{display:flex;width:max-content;animation:brand-scroll 24s linear infinite}
+.brand-track span{flex-shrink:0;padding-right:1em}
+.brand-note{position:relative;font-size:11px;color:#d1c3ad;margin-top:10px}
+@keyframes brand-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.brand-track{animation:none;display:block;width:auto;white-space:normal}.brand-track span[aria-hidden]{display:none}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="snow" aria-hidden="true"></div><div class="logo">NOVA</div>
-  <p>СТИЛЬ НА КАЖДЫЙ ДЕНЬ</p><div class="holiday">✦ НОВОГОДНЯЯ КОЛЛЕКЦИЯ 2027 ✦</div>
+  <p>СТИЛЬ НА КАЖДЫЙ ДЕНЬ</p><div class="holiday brand-strip"><div class="brand-track"><span>ADIDAS · NIKE · PUMA · TOMMY HILFIGER · CALVIN KLEIN · LACOSTE · </span><span aria-hidden="true">ADIDAS · NIKE · PUMA · TOMMY HILFIGER · CALVIN KLEIN · LACOSTE · </span></div></div><div class="brand-note">Бренды для вдохновения · ассортимент уточняется</div>
 </header>
 
 <nav id="filters"></nav>
