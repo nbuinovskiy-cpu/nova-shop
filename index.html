@@ -142,7 +142,7 @@ footer {
 
 <section class="order" id="order">
   <h2>Хочу купить</h2>
-  <p>Тестовая заявка без оплаты.</p>
+  <p>Предварительная заявка без оплаты.</p>
 
   <form id="orderForm">
     <label>Товар</label>
@@ -167,7 +167,7 @@ footer {
     </select>
 
     <button type="submit">
-      Проверить заявку
+      Отправить заявку в Telegram
     </button>
   </form>
 
@@ -310,7 +310,10 @@ document.getElementById("orderForm")
       "Размер: " + size + "\n" +
       "Цвет: " + color + "\n" +
       "Цена: около " + product.price + " BYN\n\n" +
-      "Заявка пока не отправлена продавцу.";
+      "Отправьте подготовленное сообщение продавцу в Telegram."; 
+    const message = "Здравствуйте! Хочу оставить предварительную заявку NOVA.\nТовар: " + product.name + "\nРазмер: " + size + "\nЦвет: " + color + "\nЦена: около " + product.price + " BYN";
+    const url = "https://t.me/nbuynovskiy?text=" + encodeURIComponent(message);
+    if (tg && tg.initData && typeof tg.openTelegramLink === "function") { tg.openTelegramLink(url); } else { window.location.href = url; }
   });
 
 showProducts("Все");
